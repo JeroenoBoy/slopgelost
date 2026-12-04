@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://slopgelost.nl/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <image:image><image:loc>https://slopgelost.nl/assets/og/index.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://slopgelost.nl/diensten.html</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://slopgelost.nl/assets/og/diensten.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://slopgelost.nl/cases.html</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://slopgelost.nl/assets/og/cases.png</image:loc></image:image>
+    <image:image><image:loc>https://slopgelost.nl/assets/cases/antsloppic.webp</image:loc></image:image>
+    <image:image><image:loc>https://slopgelost.nl/assets/cases/regenbestellen.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://slopgelost.nl/werkwijze.html</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+    <image:image><image:loc>https://slopgelost.nl/assets/og/werkwijze.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://slopgelost.nl/contact.html</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://slopgelost.nl/assets/og/contact.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://slopgelost.nl/team.html</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+    <image:image><image:loc>https://slopgelost.nl/assets/og/team.png</image:loc></image:image>
+  </url>
+</urlset>

@@ -33,6 +33,7 @@ docker build -t slopgelost .
 docker run --rm -p 8080:80 slopgelost
 ```
 
-- The `Dockerfile` copies only `*.html` and `assets/`; docs and `.impeccable` stay out. A new top-level file type must be added to the `COPY` lines.
+- SEO lives in each page's `<head>`: title, description, canonical (`https://slopgelost.nl/<page>.html`, home is `/`), Open Graph/Twitter tags pointing at `assets/og/<page>.png` (1200×630), and a JSON-LD block. A new page needs all of these plus an entry in `sitemap.xml`.
+- The `Dockerfile` copies only `*.html`, `robots.txt`, `sitemap.xml` and `assets/`; docs and `.impeccable` stay out. A new top-level file type must be added to the `COPY` lines.
 - `nginx.conf` serves extensionless URLs (`/cases` → `cases.html`), sets a strict CSP (`default-src 'self'`, `script-src 'self'`, `style-src 'self' 'unsafe-inline'`, no inline scripts), and the headers are repeated inside the `.html` location because nginx `add_header` in a nested location drops inherited ones. Keep both copies in sync when changing the CSP.
 - CSS/JS are cached 1h and have no content hash in the filename; fonts are cached immutably. HTML is `no-cache`.

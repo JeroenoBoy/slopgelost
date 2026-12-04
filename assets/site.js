@@ -103,6 +103,11 @@
     document.body.appendChild(flood);
   });
 
+  /* entrance done: drop the class so hover transitions come back */
+  if (document.documentElement.classList.contains("arriving")) {
+    setTimeout(function () { document.documentElement.classList.remove("arriving"); }, 900);
+  }
+
   /* coming back via the back button: clear the flood */
   window.addEventListener("pageshow", function () {
     document.querySelectorAll(".flood").forEach(function (n) { n.remove(); });

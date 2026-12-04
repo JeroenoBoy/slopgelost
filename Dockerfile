@@ -6,7 +6,7 @@ RUN rm /etc/nginx/conf.d/default.conf
 COPY nginx.conf /etc/nginx/conf.d/slopgelost.conf
 
 # alleen de site zelf, geen projectdocumentatie of .impeccable
-COPY --chown=nginx:nginx *.html /usr/share/nginx/html/
+COPY --chown=nginx:nginx *.html robots.txt sitemap.xml /usr/share/nginx/html/
 COPY --chown=nginx:nginx assets/ /usr/share/nginx/html/assets/
 
 EXPOSE 80

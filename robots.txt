@@ -1,0 +1,5 @@
+# Alle crawlers welkom. Wij lezen ook alles.
+User-agent: *
+Allow: /
+
+Sitemap: https://slopgelost.nl/sitemap.xml
