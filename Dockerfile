@@ -16,7 +16,7 @@ COPY --chown=nginx:nginx assets/ /usr/share/nginx/html/assets/
 # Overschrijven kan met: docker build --build-arg BUILD_ID=... .
 ARG BUILD_ID
 RUN id="${BUILD_ID:-$(head -c 6 /dev/urandom | od -An -tx1 | tr -d ' \n')}" \
- && sed -i -E 's#(href|src)="(assets/[^"?]+\.(css|js|png|webp|svg))"#\1="\2?v='"$id"'"#g' /usr/share/nginx/html/*.html \
+ && sed -i -E 's#(href|src)="(assets/[^"?]+\.(css|js|png|webp|svg|mp3))"#\1="\2?v='"$id"'"#g' /usr/share/nginx/html/*.html \
  && echo "build $id" \
  && ! grep -qE '(href|src)="assets/[^"?]+\.(css|js)"' /usr/share/nginx/html/*.html
 
