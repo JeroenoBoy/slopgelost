@@ -15,6 +15,7 @@ One flat saturated ground per page; near-black ink; warm white as the only relie
 | contact | `#2347d6` cobalt | `#fffaf3` | `#fffaf3` |
 | team | `#9b7bea` lilac | ink | `#fffaf3` |
 | perskit | `#1d1a17` ink | `#fffaf3` | `#fffaf3` |
+| 404 (`notfound`) | `#6cb4ee` sky | ink | ink |
 
 Relief white is for large display type only (≥3:1). Small text always uses `--fg`. Rules: `--rule` = fg 35% into ground. A new page gets a new ground and must pass these checks.
 
@@ -40,6 +41,6 @@ Green "verified" badge (`#16a34a` disc, paper ring and tick) before the lowercas
 
 ## Motion
 
-- Page change: cross-document view transition. The new ground floods in as a circle from the tracklist corner (720ms, expo-out).
+- Page change: the next page's ground floods in as a circle from where you clicked (560ms, a scaled circle; a growing clip-path in Firefox). The new page holds its cover back until fonts are loaded and two frames have passed, then fades it up (520ms, staggered 40ms).
 - Home portrait re-presses every 2.6s, with a pause control. Stops under reduced motion and when the tab is hidden.
 - All motion is off under `prefers-reduced-motion`.

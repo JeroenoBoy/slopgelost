@@ -1,0 +1,30 @@
+/* perskit: de hoes zelf, om mee te nemen */
+body[data-page="perskit"] .pill:hover { border-color: var(--paper); }
+.kit-portrait { display: grid; place-items: center; background: var(--paper); }
+.kit-portrait img { width: 82%; height: auto; rotate: -4deg; filter: drop-shadow(0 10px 14px rgb(0 0 0 / .18)); }
+.kit-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(20px, 3vw, 40px) clamp(14px, 2vw, 28px);
+  margin: clamp(32px, 5vh, 56px) 0;
+}
+.kit-preview {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  border-radius: 6px;
+  box-shadow: 0 14px 30px -18px rgb(0 0 0 / .6);
+}
+.kit-preview img { position: absolute; inset: 14%; width: 72%; height: 72%; object-fit: contain; }
+.kit-preview.on-paper     { background: var(--paper); }
+.kit-preview.on-tangerine { background: #ec5b0e; }
+.kit-preview.on-cobalt    { background: #2347d6; }
+.kit-preview.on-raspberry { background: #d12a62; }
+.kit-preview.on-turquoise { background: #0f9f98; }
+.kit-preview.on-lilac     { background: #9b7bea; }
+.kit-item h3 { margin-top: .9rem; font-size: var(--step-1); font-weight: 700; line-height: 1.2; }
+.kit-meta { margin-top: .2rem; font-size: .95rem; font-variant-numeric: tabular-nums; }
+.pill-sm { margin-top: .8rem; padding: .55em 1.05em .6em; font-size: .95rem; }
+.swatch {
+  display: inline-block; width: .9em; height: .9em; margin-right: .45em; vertical-align: -.08em;
+  border-radius: 50%; background: var(--c); box-shadow: 0 0 0 1.5px var(--paper);
+}

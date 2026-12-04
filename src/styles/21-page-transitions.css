@@ -1,0 +1,63 @@
+/* ---------- page change: the next single's ground floods from where you clicked ---------- */
+
+.flood {
+  /* a real circle scaled on the compositor: no per-frame repaint */
+  position: fixed; z-index: 100;
+  left: var(--x); top: var(--y);
+  width: calc(var(--r) * 2); height: calc(var(--r) * 2);
+  margin: calc(var(--r) * -1) 0 0 calc(var(--r) * -1);
+  border-radius: 50%;
+  pointer-events: none;
+  background: var(--to, var(--ground));
+  transform: scale(0);
+  will-change: transform;
+  animation: flood 560ms cubic-bezier(.7, 0, .25, 1) forwards;
+}
+@keyframes flood {
+  to { transform: scale(1); }
+}
+/* Firefox only animates a transform smoothly when the element is not much bigger than the
+   viewport; this circle is up to ~3400px wide, so near the end Firefox had to keep
+   re-rendering the edge and it stuttered. There, use a viewport-sized layer and grow a
+   circular clip instead. */
+@supports (-moz-appearance: none) {
+  .flood {
+    inset: 0; left: 0; top: 0;
+    width: auto; height: auto; margin: 0;
+    border-radius: 0;
+    transform: none;
+    will-change: clip-path;
+    clip-path: circle(0 at var(--x) var(--y));
+    animation-name: flood-clip;
+  }
+}
+@keyframes flood-clip {
+  to { clip-path: circle(var(--r) at var(--x) var(--y)); }
+}
+
+/* arrival after a flood: the screen is already the new ground, the sleeve fades up out of it.
+   html.arriving is set before first paint by arrive.js and only holds the sleeve back;
+   10-page-transitions.js adds html.arrived once fonts are in and the page has had two quiet frames, so the
+   fade never starts while the browser is still busy building the page (that skipped its
+   first frames and made it jump). */
+@media (prefers-reduced-motion: no-preference) {
+  html.arriving .cover > * { opacity: 0; }
+  html.arriving.arrived .cover > * { animation: part-in 520ms var(--ease-out) both; }
+  html.arriving *, html.arriving *::before, html.arriving *::after { transition: none !important; }
+  html.arriving.arrived .cover > .cat    { animation-delay: 40ms; }
+  html.arriving.arrived .cover > .photo  { animation-delay: 80ms; }
+  html.arriving.arrived .cover > .single { animation-delay: 120ms; }
+  html.arriving.arrived .cover > .tracks { animation-delay: 160ms; }
+}
+@keyframes part-in {
+  from { opacity: 0; transform: translate3d(0, 12px, 0); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* smooth scrolling (Lenis) */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+@media (prefers-reduced-motion: no-preference) {
+  html:not(.lenis) { scroll-behavior: smooth; }
+}

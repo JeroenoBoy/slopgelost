@@ -1,0 +1,41 @@
+/* diensten: the stack */
+.stack { position: absolute; inset: 0; background: #e8f0ee; }
+.stack .sheet {
+  position: absolute;
+  width: 56%; aspect-ratio: 3 / 4;
+  left: 10%; top: 12%;
+  background: #fff;
+  border-radius: 4px;
+  box-shadow: 0 10px 24px -12px rgb(0 0 0 / .45);
+  padding: 5%;
+  display: grid; align-content: start; gap: 6%;
+  transform: translate(calc(var(--i) * 9%), calc(var(--i) * 6.5%)) rotate(calc(var(--i) * 2.2deg - 4deg));
+}
+.stack .sheet b { display: block; height: .5rem; border-radius: 99px; background: #1d1a17; opacity: .18; }
+.stack .sheet b:first-child { height: 1.1rem; width: 70%; opacity: .75; background: var(--a, #0f9f98); }
+.stack .sheet b:nth-child(3) { width: 80%; }
+.stack .sheet b:nth-child(4) { width: 60%; }
+.stack .sheet i { display: block; aspect-ratio: 16 / 9; border-radius: 3px; background: color-mix(in oklab, var(--a, #0f9f98) 30%, #fff); }
+.stack .count {
+  position: absolute; right: 6%; bottom: 6%;
+  font-family: var(--display); font-size: clamp(1.4rem, 4.2vh, 2.4rem); line-height: 1;
+  color: #1d1a17; text-align: right; z-index: 2;
+}
+.stack .count small { display: block; font-family: var(--text); font-size: .4em; font-weight: 600; letter-spacing: .02em; margin-bottom: .3em; }
+
+
+/* diensten: the price list as a tracklist */
+.pricelist li {
+  display: grid;
+  grid-template-columns: 3.2rem minmax(0, 1fr) auto;
+  gap: .25rem 1.25rem;
+  padding: 1.25rem 0;
+  border-top: 2px solid var(--fg);
+  align-items: baseline;
+}
+.pricelist li:last-child { border-bottom: 2px solid var(--fg); }
+.pricelist .n { font-family: var(--display); font-size: 1.6rem; line-height: 1; color: var(--relief); }
+.pricelist h3 { font-size: var(--step-1); font-weight: 700; line-height: 1.2; }
+.pricelist .p { font-weight: 700; text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.pricelist .desc { grid-column: 2 / 4; max-width: 58ch; }
+.pricelist .meta { grid-column: 2 / 4; font-size: .95rem; font-weight: 560; color: var(--quiet); font-variant-numeric: tabular-nums; }

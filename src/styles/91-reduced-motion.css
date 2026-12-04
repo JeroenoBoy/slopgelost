@@ -1,0 +1,7 @@
+@media (prefers-reduced-motion: reduce) {
+  .flood { display: none; }
+  .status-live i { animation: none; }
+  .mini.pressing { animation: none; }
+  .slot-lever.pulled .knob, .slot-lever.pulled .stick, .slot.win .slot-window, .case.hit { animation: none; }
+  *, *::before, *::after { transition-duration: 1ms !important; }
+}

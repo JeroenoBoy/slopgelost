@@ -1,0 +1,47 @@
+/* ---------- the portrait: square, cropped, printed warm ---------- */
+
+.portrait {
+  position: relative;
+  aspect-ratio: 1;
+  width: 100%;
+  overflow: hidden;
+  background: var(--skin-print);
+  box-shadow: 0 22px 48px -22px rgb(0 0 0 / .5);
+  isolation: isolate;
+}
+.portrait::after {
+  /* the print: a warm cast and a whisper of halftone */
+  content: "";
+  position: absolute; inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 1px 1px, rgb(70 30 0 / .16) .7px, transparent 1.1px) 0 0 / 4px 4px,
+    linear-gradient(rgb(255 170 90 / .12), rgb(255 120 40 / .1));
+  mix-blend-mode: multiply;
+  z-index: 3;
+}
+.photo figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1em;
+  margin-top: .7rem;
+  font-size: .95rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.icon-btn {
+  display: inline-flex; align-items: center; gap: .45em;
+  border: 2px solid var(--fg);
+  background: transparent; color: var(--fg);
+  border-radius: 999px;
+  padding: .38em .9em .42em;
+  font: 600 .9rem/1 var(--text);
+  cursor: pointer;
+  transition: background-color 160ms var(--ease-out), color 160ms var(--ease-out);
+}
+.icon-btn svg { width: 1em; height: 1em; }
+.icon-btn:hover { background: var(--fg); color: var(--ground); }
+.btn-row { display: flex; gap: .5rem; flex-wrap: wrap; }

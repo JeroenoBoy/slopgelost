@@ -1,0 +1,40 @@
+/* ---------- tokens ---------- */
+
+:root {
+  --ink: #1d1a17;
+  --paper: #fffaf3;
+  --skin-print: #f6dcc0;
+
+  /* per page, overridden below */
+  --ground: #ec5b0e;
+  --fg: var(--ink);
+  --relief: var(--paper);
+
+  --display: "Bagel Fat One", "Jost", sans-serif;
+  --text: "Jost", "Futura", "Century Gothic", sans-serif;
+
+  --gutter: clamp(16px, 3.2vw, 48px);
+  --step-0: 1.0625rem;
+  --step-1: 1.25rem;
+  --step-2: clamp(1.6rem, 1.1rem + 1.6vw, 2.4rem);
+  --step-3: clamp(2.1rem, 1.3rem + 2.8vw, 3.6rem);
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+
+  color-scheme: light;
+}
+
+:root:has(body[data-page="home"])      { --ground: #ec5b0e; --fg: var(--ink);   --relief: var(--paper); }
+:root:has(body[data-page="diensten"])  { --ground: #0f9f98; --fg: var(--ink);   --relief: var(--paper); }
+:root:has(body[data-page="cases"])     { --ground: #d12a62; --fg: var(--paper); --relief: var(--paper); }
+:root:has(body[data-page="werkwijze"]) { --ground: #f4c20d; --fg: var(--ink);   --relief: var(--ink); }
+:root:has(body[data-page="contact"])   { --ground: #2347d6; --fg: var(--paper); --relief: var(--paper); }
+:root:has(body[data-page="team"])      { --ground: #9b7bea; --fg: var(--ink);   --relief: var(--paper); }
+:root:has(body[data-page="perskit"])   { --ground: #1d1a17; --fg: var(--paper); --relief: var(--paper); }
+:root:has(body[data-page="notfound"])  { --ground: #6cb4ee; --fg: var(--ink);   --relief: var(--ink); }
+
+body {
+  --quiet: var(--fg);
+  --rule: color-mix(in oklab, var(--fg) 35%, var(--ground));
+  --played: color-mix(in oklab, var(--fg) 62%, var(--ground));
+}

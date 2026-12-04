@@ -1,0 +1,52 @@
+/* home: the press — a mini website that keeps getting re-pressed */
+
+.mini {
+  position: absolute; inset: 0;
+  display: grid;
+  grid-template-rows: auto 1fr auto auto;
+  background: var(--m-bg, #fff);
+  color: var(--m-ink, #1b1b1b);
+  font-family: var(--m-font, var(--text));
+  padding: 6% 7% 0;
+  transform-origin: 50% 0;
+}
+.mini.pressing { animation: press 520ms var(--ease-out); }
+@keyframes press {
+  0%   { transform: scaleY(1); filter: none; }
+  18%  { transform: scaleY(.965); filter: brightness(1.25) saturate(.4); }
+  100% { transform: scaleY(1); filter: none; }
+}
+.mini-nav { display: flex; align-items: center; justify-content: space-between; gap: 6%; }
+.mini-logo { display: flex; align-items: center; gap: .45em; font-weight: 700; font-size: clamp(.7rem, 1.6vh, .95rem); }
+.mini-logo i { width: 1.4em; height: 1.4em; border-radius: var(--m-radius, 50%); background: var(--m-accent); display: block; }
+.mini-links { display: flex; gap: .7em; }
+.mini-links b { display: block; width: 2.6em; height: .42em; border-radius: 99px; background: currentColor; opacity: .25; }
+.mini-hero {
+  align-self: center;
+  display: grid;
+  gap: .9em;
+  text-align: var(--m-align, left);
+  justify-items: var(--m-justify, start);
+}
+.mini-hero h3 {
+  font-size: clamp(1.1rem, 3.3vh, 1.9rem);
+  line-height: 1.05;
+  font-weight: 750;
+  letter-spacing: -0.02em;
+  max-width: 14ch;
+  text-wrap: balance;
+}
+.mini-hero p { font-size: clamp(.62rem, 1.35vh, .8rem); line-height: 1.4; max-width: 34ch; opacity: .72; }
+.mini-hero span {
+  display: inline-block;
+  padding: .55em 1.1em;
+  border-radius: var(--m-btn-radius, 999px);
+  background: var(--m-accent);
+  color: var(--m-on-accent, #fff);
+  font-size: clamp(.6rem, 1.3vh, .78rem);
+  font-weight: 700;
+}
+.mini-blocks { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4%; padding-bottom: 6%; }
+.mini-blocks div { aspect-ratio: 4 / 3; border-radius: var(--m-radius-s, 8px); background: color-mix(in oklab, var(--m-accent) 16%, var(--m-bg)); display: grid; place-items: center; }
+.mini-blocks div::before { content: ""; width: 26%; aspect-ratio: 1; border-radius: 50%; background: var(--m-accent); opacity: .55; }
+.mini-foot { height: 5%; margin: 0 -8%; background: var(--m-ink); opacity: .9; }

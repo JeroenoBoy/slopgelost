@@ -1,0 +1,48 @@
+/* ---------- tracklist (the navigation) ---------- */
+
+.tracks {
+  grid-area: tracks;
+  margin-top: clamp(28px, 5vh, 56px);
+  align-self: end;
+  justify-self: end;
+  width: min(100%, 25rem);
+  font-variant-numeric: tabular-nums;
+}
+.tracks .side {
+  display: inline-block;
+  color: var(--fg);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: .9rem;
+  letter-spacing: .02em;
+  margin-bottom: .35rem;
+}
+.tracks .side, .tracks .side:hover { border: 0; padding: 0; }
+.tracks .side:hover { text-decoration: underline; }
+body[data-page="home"] .tracks .side { text-decoration: underline; text-decoration-thickness: 2px; }
+.tracks ol { counter-reset: none; }
+.tracks a {
+  display: grid;
+  grid-template-columns: 1.5em 1fr auto;
+  align-items: baseline;
+  gap: .5em;
+  padding: .32em 0;
+  border-top: 1px solid var(--rule);
+  font-size: 1.05rem;
+  font-weight: 500;
+  text-decoration: none;
+  color: var(--fg);
+  transition: color 160ms var(--ease-out);
+}
+.tracks li:last-child a { border-bottom: 1px solid var(--rule); }
+.tracks a .n { font-weight: 700; }
+.tracks a .d { font-size: .92rem; }
+.tracks a .n, .tracks a .t { transition: transform 220ms var(--ease-out); }
+.tracks a:hover .n, .tracks a:hover .t { transform: translateX(.35em); }
+.tracks a.played { color: var(--played); }
+.tracks a[aria-current="page"] {
+  color: var(--fg);
+  font-weight: 700;
+}
+.tracks a[aria-current="page"] .t::after { content: ""; display: inline-block; width: .5em; height: .5em; margin-left: .5em; border-radius: 50%; background: currentColor; vertical-align: .1em; }
+.tracks .bonus a { border-top-style: dashed; }

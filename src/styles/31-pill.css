@@ -1,0 +1,19 @@
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: .6em;
+  margin-top: 1.6rem;
+  padding: .85em 1.45em .9em;
+  border-radius: 999px;
+  border: 2px solid var(--ink);
+  background: var(--paper);
+  color: var(--ink);
+  font: 600 1.05rem/1 var(--text);
+  text-decoration: none;
+  transition: background-color 180ms var(--ease-out), color 180ms var(--ease-out), transform 180ms var(--ease-out);
+}
+.pill svg { width: 1.1em; height: 1.1em; transition: transform 220ms var(--ease-out); }
+.pill:hover { background: var(--ink); color: var(--paper); text-decoration: none; }
+.pill:hover svg { transform: translateX(3px); }
+.pill:active { transform: translateY(1px); }
+.pill:focus-visible { outline-color: var(--fg); }

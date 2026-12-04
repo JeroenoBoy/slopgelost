@@ -1,0 +1,31 @@
+/* ---------- footer: the label credits ---------- */
+
+footer.label {
+  padding: clamp(28px, 4.5vh, 48px) var(--gutter) calc(var(--gutter) + 8px);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: .9rem 2.5rem;
+  align-items: start;
+  border-top: 2px solid var(--fg);
+  margin: 0 var(--gutter);
+  padding-left: 0; padding-right: 0;
+}
+footer.label .mark { display: block; grid-column: 1; justify-self: start; text-decoration: none; }
+footer.label > p:not(.small) { grid-column: 1; align-self: end; }
+footer.label .mark img { width: clamp(240px, 24vw, 320px); height: auto; }
+footer.label p { font-size: .95rem; max-width: 62ch; }
+footer.label .small { font-size: .92rem; font-variant-numeric: tabular-nums; text-align: right; }
+.label-end { grid-column: 2; grid-row: 1 / span 2; align-self: end; display: grid; justify-items: end; gap: .3rem; text-align: right; }
+.hosted {
+  display: inline-flex; align-items: center; gap: .7rem;
+  color: var(--fg); text-decoration: none;
+}
+.hosted-by { font-size: .92rem; font-weight: 560; }
+.ant-mark {
+  display: inline-flex; align-items: center; gap: .4rem;
+  font-weight: 600; font-size: 1.05rem; letter-spacing: .2em;
+}
+.ant-mark svg { width: 1.6rem; height: 1.6rem; flex: none; }
+.ant-mark .slash { letter-spacing: .05em; margin-right: .05em; }
+.hosted:hover .ant-mark > span[aria-hidden] { text-decoration: underline; text-underline-offset: .25em; text-decoration-thickness: 2px; }
+footer.label .hosted-note { font-size: .88rem; max-width: 34ch; }

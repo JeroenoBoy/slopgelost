@@ -1,4 +1,4 @@
-<p align="center"><img src="assets/slopgelost-logo.svg" alt="slopgelost" width="420"></p>
+<p align="center"><img src="src/assets/slopgelost-logo.svg" alt="slopgelost" width="420"></p>
 
 <p align="center"><strong>Websites. Heel veel websites.</strong><br>
 De officiële broncode van <a href="https://slopgelost.nl">slopgelost.nl</a>, het snelste webbureau van Nederland, ongeveer.</p>
@@ -11,41 +11,110 @@ De officiële broncode van <a href="https://slopgelost.nl">slopgelost.nl</a>, he
 
 Welkom in de keuken. Hier ziet u precies hoe wij werken: dit is de code. Hoe de code hier terecht is gekomen valt buiten de scope van deze README.
 
-Deze repository bevat:
-
-- zes HTML-pagina's, met de hand geschreven door een gepassioneerd team;
-- één stylesheet van een lengte die wij zelf ook niet hadden verwacht;
-- één script dat een gokautomaat bevat, omdat een klant ooit &lsquo;iets interactiefs&rsquo; zei;
-- nul tests. Wij testen in productie. Bij u.
-
 ## Kenmerken
 
 - ✅ **Razendsnel opgeleverd.** De eerste versie stond er binnen een middag. De vijftiende ook.
-- ✅ **Geen build-stap.** Er valt niets te bouwen. Het is al gebouwd. Meerdere keren.
-- ✅ **Geen dependencies**, op één scroll-bibliotheek na, die wij voor de zekerheid zelf hebben meegeleverd zodat niemand anders er iets aan kan veranderen.
+- ✅ **Eén build-commando.** Het controleert zichzelf, want iemand moet het doen.
+- ✅ **Geen dependencies**, op Perl en één scroll-bibliotheek na, die wij voor de zekerheid zelf hebben meegeleverd zodat niemand anders er iets aan kan veranderen.
 - ✅ **Volledig toegankelijk**, inclusief een knop die u gegarandeerd ergens anders heen stuurt dan u verwacht.
 - ✅ **Gehost bij Antsloppic**, in alle zes soevereine regio's. Welke versie u ziet, hangt af van waar u staat.
 
-## Lokaal draaien
-
-Open `index.html` in een browser. Klaar. Dit is de snelste onboarding die u ooit gaat meemaken, en dat is precies het probleem.
-
-Wilt u het netjes doen:
+## Bouwen
 
 ```sh
-python3 -m http.server
+perl tools/build.pl
 ```
 
-## In productie nemen
+Dit schrijft de complete site naar `dist/`. Alleen standaard-Perl is nodig. Links zijn absoluut vanaf de root, dus bekijk de site via een server: `python3 tools/serve.py` (serveert `dist/` op http://localhost:8000, met dezelfde redirects en 404-pagina als productie) of `nix run .#dev`. `dist/` wordt niet gecommit; bouw opnieuw na een checkout of een wijziging.
 
-Voor klanten die &lsquo;iets met Docker&rsquo; in de offerte hadden staan:
+Met Nix:
 
 ```sh
-docker build -t slopgelost .
-docker run --rm -p 8080:80 slopgelost
+nix run              # bouwen en serveren op http://localhost:8000 (nix run . -- 9000 voor een andere poort)
+nix run .#dev        # uw werkkopie serveren, browser openen, opnieuw bouwen bij opslaan
+nix build            # de gebouwde site in ./result
+nix develop          # shell met perl en python3
+nix flake check      # bouwen en alle controles draaien
+nix run .#og         # deelafbeeldingen en app-iconen opnieuw renderen (Linux; Chromium nodig)
 ```
 
-Daarna draait de site op <http://localhost:8080>. Een nginx-container, een strenge Content-Security-Policy en caching-headers: precies wat u zou verwachten van een bureau dat zijn eigen werk niet helemaal vertrouwt.
+Dit is de snelste onboarding die u ooit gaat meemaken, en dat is precies het probleem.
+
+## Indeling
+
+```
+src/
+  pages/        één bestand per pagina            -> /<naam>  (index -> /, 404 -> 404.html)
+  templates/    layout.html en partials/ (logo, tracklist, footer)
+  styles/       CSS, samengevoegd op bestandsnaam -> dist/assets/site.css
+  scripts/      JS, één functie per bestand       -> dist/assets/site.js
+  assets/       fonts, audio, logo's, watermerken, og/-kaarten, icons/, zoals ze zijn -> dist/assets/
+  favicon.ico   -> dist/favicon.ico
+tools/build.pl  de bouwer
+tools/og.pl     rendert src/assets/og/*.png en icons/*.png met headless Chromium
+tools/serve.py  lokale server die zich gedraagt als productie (redirects, 404)
+PRODUCT.md      wat dit is, voor wie, en welke toon
+DESIGN.md       kleuren per pagina, letters, componenten, beweging
+AGENTS.md       werkaantekeningen voor wie hier code aanraakt
+```
+
+## Een pagina toevoegen
+
+Maak `src/pages/<naam>.html`:
+
+```html
+<!--TITLE: Paginatitel — Slopgelost-->
+<!--DESC: Eén zin voor zoekmachines, tussen 70 en 160 tekens.-->
+<!--SHARE: Korte titel voor deelkaarten.-->
+<!--PAGE: naam-->
+<!--GROUND: #1d1a17-->
+<!--INK: light-->
+<!--CATNO: SG-008-->
+<!--CUR: none-->
+<!--CRUMB: Naam-->
+
+  <p class="cat">…</p>
+  <figure class="photo">…</figure>
+  <div class="single"><h1>…</h1>…</div>
+
+<!--MAIN-->
+
+<main id="notes" class="back">…</main>
+```
+
+Geef de pagina een eigen achtergrondkleur in `src/styles/10-tokens.css` en `src/scripts/10-page-transitions.js`, en draai daarna `nix run .#og` voor een eigen deelkaart. De bouwer doet de rest: navigatie, footer, SEO, sitemap. Hij doet alles, eigenlijk. Wij vragen ons soms af wat wij nog doen.
+
+## URL's
+
+Pagina's hebben geen `.html`: `/`, `/cases`, `/perskit`. Link in de bronbestanden gewoon naar het bronbestand (`cases.html`, `assets/x.svg`); de bouwer herschrijft dat. `/index`, `/index.html` en de oude `.html`-adressen sturen permanent door naar het nette adres, via `dist/_redirects`, en op hosts die dat bestand niet lezen via een klein script op de 404-pagina.
+
+## SEO
+
+Het domein staat één keer in `tools/build.pl` (`$SITE`). Elke build schrijft:
+
+- per pagina een canonical URL, robots-meta, Open Graph- en Twitter-kaarten
+- JSON-LD: Organization en WebSite overal, WebPage per pagina, BreadcrumbList op de binnenpagina's
+- `sitemap.xml`, `robots.txt` en `site.webmanifest`
+- `404.html`, met `noindex`; alle links zijn absoluut, dus hij werkt op elk pad
+
+## Caching
+
+Elk bestand in `dist/assets/` krijgt een inhouds-hash in zijn naam, bijvoorbeeld `site.4a54e21add.css`, en elke verwijzing ernaar wordt herschreven. Een gewijzigd bestand krijgt een nieuwe URL, dus bezoekers krijgen nooit een oude versie, en ongewijzigde bestanden blijven gewoon in de cache. De build schrijft ook `dist/_headers`: beveiligingsheaders, de Content-Security-Policy, en een jaar cache voor `/assets/*`. Precies wat u zou verwachten van een bureau dat zijn eigen werk niet helemaal vertrouwt.
+
+## Controles
+
+De build stopt bij:
+
+- een kapotte, relatieve of op `.html` eindigende interne link
+- een woord dat verraadt hoe wij werken (welke woorden dat zijn, zeggen wij niet; dat zou ze verraden)
+- een formulier dat iets verstuurt
+- een niet-ingevulde `{{placeholder}}`
+- een pagina zonder precies één `<h1>`
+- een afbeelding zonder `alt`
+- een ontbrekende canonical link
+- een dubbele titel of beschrijving
+
+Hij waarschuwt bij titels boven de 65 tekens en beschrijvingen buiten de 70 tot 165 tekens.
 
 ## Bijdragen
 
