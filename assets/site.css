@@ -792,22 +792,21 @@ body[data-page="team"] .member .role { color: var(--ink); opacity: .85; }
 /* ---------- footer: the label credits ---------- */
 
 .label {
-  padding: clamp(40px, 7vh, 72px) var(--gutter) calc(var(--gutter) + 8px);
+  padding: clamp(28px, 4.5vh, 48px) var(--gutter) calc(var(--gutter) + 8px);
   display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto;
-  gap: 1rem 2.5rem;
-  align-items: end;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: .9rem 2.5rem;
+  align-items: start;
   border-top: 2px solid var(--fg);
   margin: 0 var(--gutter);
   padding-left: 0; padding-right: 0;
 }
-.label .mark {
-  font-family: var(--display); font-size: 2.6rem; line-height: .9; color: var(--relief);
-  text-decoration: none;
-}
+.label .mark { display: block; grid-column: 1; justify-self: start; text-decoration: none; }
+.label > p:not(.small) { grid-column: 1; align-self: end; }
+.label .mark img { width: clamp(240px, 24vw, 320px); height: auto; }
 .label p { font-size: .95rem; max-width: 62ch; }
 .label .small { font-size: .92rem; font-variant-numeric: tabular-nums; text-align: right; }
-.label-end { display: grid; justify-items: end; gap: .5rem; text-align: right; }
+.label-end { grid-column: 2; grid-row: 1 / span 2; align-self: end; display: grid; justify-items: end; gap: .3rem; text-align: right; }
 .hosted {
   display: inline-flex; align-items: center; gap: .7rem;
   color: var(--fg); text-decoration: none;
@@ -844,7 +843,8 @@ body[data-page="team"] .member .role { color: var(--ink); opacity: .85; }
   .sheet-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .label { grid-template-columns: minmax(0, 1fr); align-items: start; }
   .label .small { text-align: left; }
-  .label-end { justify-items: start; text-align: left; }
+  .label-end { grid-column: auto; grid-row: auto; justify-items: start; text-align: left; }
+  .label > p:not(.small), .label .mark { grid-column: auto; }
   .case-shot { margin-top: .6rem; }
 }
 @media (max-width: 560px) {
