@@ -26,14 +26,10 @@ slopgelost.nl: a satirical Dutch web-agency site. Static HTML/CSS/vanilla JS, no
 
 ## Deployment
 
-Docker image on `nginx:1.27-alpine` serving the static files:
+`build.sh` turns the source into `dist/` and is the only build step; every host uses it.
 
-```
-docker build -t slopgelost .
-docker run --rm -p 8080:80 slopgelost
-```
-
+- Source pages link to `cases.html` and `assets/...` so they open straight from disk. `build.sh` rewrites page links to `/cases` (and `index.html` to `/`), asset paths to absolute `/assets/...`, and appends `?v=<build id>` to css/js/png/webp/svg/mp3 references (build id = commit SHA on Cloudflare, else random; override with `BUILD_ID=`). Fonts are not stamped, because the preload must match the CSS `url()`. It also writes `dist/404.html` (a noindex copy of the home page) and fails if any `.html` link or relative asset path is left.
+- **Cloudflare (production):** Workers with static assets, configured in `wrangler.jsonc` (`html_handling: auto-trailing-slash` gives `/cases` and redirects `/cases.html`; `not_found_handling: 404-page`). Build command `sh build.sh`, deploy command `npx wrangler deploy`. Headers live in `_headers` and redirects in `_redirects`; keep the CSP there in sync with `nginx.conf`.
+- **Docker (optional, self-hosting):** `docker build -t slopgelost . && docker run --rm -p 8080:80 slopgelost`. A multi-stage build runs `build.sh`, then `nginx:1.27-alpine` serves `dist/` with `nginx.conf`. That config serves `/cases` from `cases.html`, 301-redirects `/x.html` to `/x` and `/index(.html)` to `/`, returns `404.html` with status 404, and sets the same CSP and cache headers as `_headers`. HTML is `no-cache`; css/js and fonts are immutable for a year.
+- A new top-level file that must ship has to be added to the `cp` line in `build.sh` (and the `COPY` line in the `Dockerfile`).
 - SEO lives in each page's `<head>`: title, description, canonical (`https://slopgelost.nl/<page>` without `.html`, home is `/`), Open Graph/Twitter tags pointing at `assets/og/<page>.png` (1200×630), and a JSON-LD block. A new page needs all of these plus an entry in `sitemap.xml`.
-- The `Dockerfile` copies only `*.html`, `robots.txt`, `sitemap.xml`, `favicon.ico` and `assets/`; docs and `.impeccable` stay out. A new top-level file type must be added to the `COPY` lines.
-- URLs have no `.html`. In the source, pages link to `cases.html` so files open locally; the Docker build rewrites those links to `/cases` and `index.html` to `/`. `nginx.conf` serves `/cases` from `cases.html`, 301-redirects `/x.html` → `/x` and `/index(.html)` → `/`, sets a strict CSP (`default-src 'self'`, `script-src 'self'`, `style-src 'self' 'unsafe-inline'`, no inline scripts), and the headers are repeated inside the `.html` location because nginx `add_header` in a nested location drops inherited ones. Keep both copies in sync when changing the CSP.
-- Cache busting happens only in the Docker build: a `RUN` step appends `?v=<random id>` to every `assets/*.{css,js,png,webp,svg}` reference in the HTML (override with `--build-arg BUILD_ID=...`). Source files keep plain URLs, so local editing needs no build. Fonts are not stamped (the preload must match the CSS `url()`). nginx caches CSS/JS and fonts for a year (immutable); HTML is `no-cache`.
