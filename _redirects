@@ -1,0 +1,3 @@
+# Cloudflare: /cases.html -> /cases doet Cloudflare zelf (html_handling).
+# /index bestaat niet als pagina: naar de voorkant.
+/index  /  301

@@ -25,7 +25,8 @@
   /* ---------- page change: the next single's ground floods from the click ---------- */
   var grounds = {
     index: "#ec5b0e", diensten: "#0f9f98", cases: "#d12a62",
-    werkwijze: "#f4c20d", contact: "#2347d6", team: "#9b7bea"
+    werkwijze: "#f4c20d", contact: "#2347d6", team: "#9b7bea",
+    perskit: "#1d1a17"
   };
   function pageKey(url) {
     var file = url.pathname.split("/").pop() || "index.html";
@@ -103,9 +104,23 @@
     document.body.appendChild(flood);
   });
 
-  /* entrance done: drop the class so hover transitions come back */
-  if (document.documentElement.classList.contains("arriving")) {
-    setTimeout(function () { document.documentElement.classList.remove("arriving"); }, 900);
+  /* entrance: wait until the fonts are in and the page has settled (two quiet frames),
+     then let the sleeve fade up; afterwards drop the classes so hover transitions return */
+  var root = document.documentElement;
+  if (root.classList.contains("arriving")) {
+    var started = false;
+    var enter = function () {
+      if (started) return;
+      started = true;
+      requestAnimationFrame(function () {
+        requestAnimationFrame(function () {
+          root.classList.add("arrived");
+          setTimeout(function () { root.classList.remove("arriving", "arrived"); }, 900);
+        });
+      });
+    };
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(enter, enter);
+    setTimeout(enter, 450); /* never wait longer than this */
   }
 
   /* coming back via the back button: clear the flood */

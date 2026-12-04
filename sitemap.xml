@@ -8,14 +8,14 @@
     <image:image><image:loc>https://slopgelost.nl/assets/og/index.png</image:loc></image:image>
   </url>
   <url>
-    <loc>https://slopgelost.nl/diensten.html</loc>
+    <loc>https://slopgelost.nl/diensten</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <image:image><image:loc>https://slopgelost.nl/assets/og/diensten.png</image:loc></image:image>
   </url>
   <url>
-    <loc>https://slopgelost.nl/cases.html</loc>
+    <loc>https://slopgelost.nl/cases</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
@@ -24,24 +24,31 @@
     <image:image><image:loc>https://slopgelost.nl/assets/cases/regenbestellen.webp</image:loc></image:image>
   </url>
   <url>
-    <loc>https://slopgelost.nl/werkwijze.html</loc>
+    <loc>https://slopgelost.nl/werkwijze</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
     <image:image><image:loc>https://slopgelost.nl/assets/og/werkwijze.png</image:loc></image:image>
   </url>
   <url>
-    <loc>https://slopgelost.nl/contact.html</loc>
+    <loc>https://slopgelost.nl/contact</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
     <image:image><image:loc>https://slopgelost.nl/assets/og/contact.png</image:loc></image:image>
   </url>
   <url>
-    <loc>https://slopgelost.nl/team.html</loc>
+    <loc>https://slopgelost.nl/team</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
     <image:image><image:loc>https://slopgelost.nl/assets/og/team.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://slopgelost.nl/perskit</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.3</priority>
+    <image:image><image:loc>https://slopgelost.nl/assets/og/perskit.png</image:loc></image:image>
   </url>
 </urlset>

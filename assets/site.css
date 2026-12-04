@@ -65,6 +65,7 @@
 :root:has(body[data-page="werkwijze"]) { --ground: #f4c20d; --fg: var(--ink);   --relief: var(--ink); }
 :root:has(body[data-page="contact"])   { --ground: #2347d6; --fg: var(--paper); --relief: var(--paper); }
 :root:has(body[data-page="team"])      { --ground: #9b7bea; --fg: var(--ink);   --relief: var(--paper); }
+:root:has(body[data-page="perskit"])   { --ground: #1d1a17; --fg: var(--paper); --relief: var(--paper); }
 
 body {
   --quiet: var(--fg);
@@ -143,16 +144,38 @@ ol, ul { padding: 0; list-style: none; }
 @keyframes flood {
   to { transform: scale(1); }
 }
+/* Firefox only animates a transform smoothly when the element is not much bigger than the
+   viewport; this circle is up to ~3400px wide, so near the end Firefox had to keep
+   re-rendering the edge and it stuttered. There, use a viewport-sized layer and grow a
+   circular clip instead. */
+@supports (-moz-appearance: none) {
+  .flood {
+    inset: 0; left: 0; top: 0;
+    width: auto; height: auto; margin: 0;
+    border-radius: 0;
+    transform: none;
+    will-change: clip-path;
+    clip-path: circle(0 at var(--x) var(--y));
+    animation-name: flood-clip;
+  }
+}
+@keyframes flood-clip {
+  to { clip-path: circle(var(--r) at var(--x) var(--y)); }
+}
 
 /* arrival after a flood: the screen is already the new ground, the sleeve fades up out of it.
-   Only when arriving via a transition (html.arriving is set before first paint by arrive.js). */
+   html.arriving is set before first paint by arrive.js and only holds the sleeve back;
+   site.js adds html.arrived once fonts are in and the page has had two quiet frames, so the
+   fade never starts while the browser is still busy building the page (that skipped its
+   first frames and made it jump). */
 @media (prefers-reduced-motion: no-preference) {
-  html.arriving .cover > * { animation: part-in 520ms var(--ease-out) both; }
+  html.arriving .cover > * { opacity: 0; }
+  html.arriving.arrived .cover > * { animation: part-in 520ms var(--ease-out) both; }
   html.arriving *, html.arriving *::before, html.arriving *::after { transition: none !important; }
-  html.arriving .cover > .cat    { animation-delay: 40ms; }
-  html.arriving .cover > .photo  { animation-delay: 80ms; }
-  html.arriving .cover > .single { animation-delay: 120ms; }
-  html.arriving .cover > .tracks { animation-delay: 160ms; }
+  html.arriving.arrived .cover > .cat    { animation-delay: 40ms; }
+  html.arriving.arrived .cover > .photo  { animation-delay: 80ms; }
+  html.arriving.arrived .cover > .single { animation-delay: 120ms; }
+  html.arriving.arrived .cover > .tracks { animation-delay: 160ms; }
 }
 @keyframes part-in {
   from { opacity: 0; transform: translate3d(0, 12px, 0); }
@@ -824,6 +847,37 @@ fieldset.field { border: 0; padding: 0; margin: 0; }
 body[data-page="team"] .member .role { color: var(--ink); opacity: .85; }
 .member p { margin-top: .35rem; font-size: 1rem; line-height: 1.45; }
 
+/* perskit: de hoes zelf, om mee te nemen */
+body[data-page="perskit"] .pill:hover { border-color: var(--paper); }
+.kit-portrait { display: grid; place-items: center; background: var(--paper); }
+.kit-portrait img { width: 82%; height: auto; rotate: -4deg; filter: drop-shadow(0 10px 14px rgb(0 0 0 / .18)); }
+.kit-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(20px, 3vw, 40px) clamp(14px, 2vw, 28px);
+  margin: clamp(32px, 5vh, 56px) 0;
+}
+.kit-preview {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  border-radius: 6px;
+  box-shadow: 0 14px 30px -18px rgb(0 0 0 / .6);
+}
+.kit-preview img { position: absolute; inset: 14%; width: 72%; height: 72%; object-fit: contain; }
+.kit-preview.on-paper     { background: var(--paper); }
+.kit-preview.on-tangerine { background: #ec5b0e; }
+.kit-preview.on-cobalt    { background: #2347d6; }
+.kit-preview.on-raspberry { background: #d12a62; }
+.kit-preview.on-turquoise { background: #0f9f98; }
+.kit-preview.on-lilac     { background: #9b7bea; }
+.kit-item h3 { margin-top: .9rem; font-size: var(--step-1); font-weight: 700; line-height: 1.2; }
+.kit-meta { margin-top: .2rem; font-size: .95rem; font-variant-numeric: tabular-nums; }
+.pill-sm { margin-top: .8rem; padding: .55em 1.05em .6em; font-size: .95rem; }
+.swatch {
+  display: inline-block; width: .9em; height: .9em; margin-right: .45em; vertical-align: -.08em;
+  border-radius: 50%; background: var(--c); box-shadow: 0 0 0 1.5px var(--paper);
+}
+
 /* ---------- footer: the label credits ---------- */
 
 footer.label {
@@ -876,6 +930,7 @@ footer.label .hosted-note { font-size: .88rem; max-width: 34ch; }
   .note { grid-template-columns: minmax(0, 1fr); }
   .case { grid-template-columns: minmax(0, 1fr); row-gap: 1.2rem; }
   .sheet-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .kit-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   footer.label { grid-template-columns: minmax(0, 1fr); align-items: start; }
   footer.label .small { text-align: left; }
   .label-end { grid-column: auto; grid-row: auto; justify-items: start; text-align: left; }

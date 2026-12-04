@@ -4,3 +4,7 @@
 *.md
 Dockerfile
 .dockerignore
+dist
+.wrangler
+node_modules
+.env

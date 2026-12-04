@@ -14,6 +14,7 @@ One flat saturated ground per page; near-black ink; warm white as the only relie
 | werkwijze | `#f4c20d` lemon | ink | ink |
 | contact | `#2347d6` cobalt | `#fffaf3` | `#fffaf3` |
 | team | `#9b7bea` lilac | ink | `#fffaf3` |
+| perskit | `#1d1a17` ink | `#fffaf3` | `#fffaf3` |
 
 Relief white is for large display type only (≥3:1). Small text always uses `--fg`. Rules: `--rule` = fg 35% into ground. A new page gets a new ground and must pass these checks.
 
