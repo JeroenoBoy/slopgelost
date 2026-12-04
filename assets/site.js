@@ -6,6 +6,108 @@
   var page = document.body.getAttribute("data-page");
   var nf = new Intl.NumberFormat("nl-NL");
 
+  /* ---------- smooth scrolling ---------- */
+  var lenis = null;
+  if (!reduced && window.Lenis) {
+    lenis = new window.Lenis({ lerp: 0.1 });
+    var raf = function (t) { lenis.raf(t); requestAnimationFrame(raf); };
+    requestAnimationFrame(raf);
+  }
+  function scrollToEl(el) {
+    if (lenis) lenis.scrollTo(el, { offset: -24 });
+    else el.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" });
+  }
+  function scrollToTop() {
+    if (lenis) lenis.scrollTo(0);
+    else window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" });
+  }
+
+  /* ---------- page change: the next single's ground floods from the click ---------- */
+  var grounds = {
+    index: "#ec5b0e", diensten: "#0f9f98", cases: "#d12a62",
+    werkwijze: "#f4c20d", contact: "#2347d6", team: "#9b7bea"
+  };
+  function pageKey(url) {
+    var file = url.pathname.split("/").pop() || "index.html";
+    return file.replace(/\.html$/, "") || "index";
+  }
+  var prefetched = {};
+  function prefetch(url) {
+    if (prefetched[url.href]) return;
+    prefetched[url.href] = true;
+    var l = document.createElement("link");
+    l.rel = "prefetch"; l.href = url.pathname;
+    document.head.appendChild(l);
+  }
+  function internalUrl(a) {
+    var url = new URL(a.href, location.href);
+    if (url.origin !== location.origin) return null;
+    if (!(pageKey(url) in grounds)) return null;
+    return url;
+  }
+
+  document.addEventListener("pointerover", function (e) {
+    var a = e.target.closest && e.target.closest("a[href]");
+    if (!a) return;
+    var url = internalUrl(a);
+    if (url && url.pathname !== location.pathname) prefetch(url);
+  });
+
+  document.addEventListener("click", function (e) {
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    var a = e.target.closest("a[href]");
+    if (!a || (a.target && a.target !== "_self") || a.hasAttribute("download")) return;
+    var url = internalUrl(a);
+    if (!url) return;
+
+    if (url.pathname === location.pathname) {
+      e.preventDefault();
+      if (url.hash) {
+        var target = document.getElementById(decodeURIComponent(url.hash.slice(1)));
+        if (!target) return;
+        scrollToEl(target);
+        try { history.replaceState(null, "", url.hash); } catch (err) { /* prima */ }
+        if (!target.hasAttribute("tabindex")) target.setAttribute("tabindex", "-1");
+        target.focus({ preventScroll: true });
+      } else {
+        scrollToTop();
+      }
+      return;
+    }
+    if (reduced) return;
+
+    e.preventDefault();
+    var x = e.clientX, y = e.clientY;
+    if (!e.detail) { /* keyboard: flood from the link itself */
+      var r = a.getBoundingClientRect();
+      x = r.left + r.width / 2; y = r.top + r.height / 2;
+    }
+    if (document.querySelector(".flood")) return; /* already leaving */
+    var w = window.innerWidth, h = window.innerHeight;
+    var radius = Math.ceil(Math.hypot(Math.max(x, w - x), Math.max(y, h - y))) + 2;
+    var flood = document.createElement("div");
+    flood.className = "flood";
+    flood.style.setProperty("--to", grounds[pageKey(url)]);
+    flood.style.setProperty("--x", x + "px");
+    flood.style.setProperty("--y", y + "px");
+    flood.style.setProperty("--r", radius + "px");
+    var gone = false;
+    function go() {
+      if (gone) return;
+      gone = true;
+      try { sessionStorage.setItem("sg-arrive", String(Date.now())); } catch (err) { /* prima */ }
+      location.href = url.href;
+    }
+    flood.addEventListener("animationend", go);
+    setTimeout(go, 800); /* safety net if animationend never fires */
+    document.body.appendChild(flood);
+  });
+
+  /* coming back via the back button: clear the flood */
+  window.addEventListener("pageshow", function () {
+    document.querySelectorAll(".flood").forEach(function (n) { n.remove(); });
+  });
+
   function pick(list) { return list[Math.floor(Math.random() * list.length)]; }
 
   /* ---------- played tracks: what you already heard is tinted ---------- */
@@ -73,7 +175,7 @@
     var nameEl = mini.querySelector(".mini-logo em");
     var last = -1;
 
-    function render() {
+    function render(quiet) {
       var i;
       do { i = Math.floor(Math.random() * skins.length); } while (i === last);
       last = i;
@@ -94,7 +196,7 @@
       nameEl.textContent = pick(names);
       count += 3 + Math.floor(Math.random() * 15);
       if (counterEl) counterEl.textContent = nf.format(count);
-      if (!reduced) {
+      if (!reduced && !quiet) {
         mini.classList.remove("pressing");
         void mini.offsetWidth;
         mini.classList.add("pressing");
@@ -112,10 +214,10 @@
       if (toggleBtn) { toggleBtn.setAttribute("aria-pressed", "true"); toggleBtn.querySelector("span").textContent = "Verder persen"; }
     }
 
-    render();
+    render(true);
     if (reduced) { stop(); } else { start(); }
     if (toggleBtn) toggleBtn.addEventListener("click", function () { timer ? stop() : (reduced = false, start()); });
-    if (againBtn) againBtn.addEventListener("click", render);
+    if (againBtn) againBtn.addEventListener("click", function () { render(); });
     document.addEventListener("visibilitychange", function () {
       if (document.hidden && timer) { clearInterval(timer); timer = "paused"; }
       else if (!document.hidden && timer === "paused") { timer = null; start(); }
@@ -163,7 +265,7 @@
       slot.classList.remove("win"); void slot.offsetWidth; slot.classList.add("win");
       slotOut.textContent = "Jackpot! Drie keer " + name + ". Bij ons wint u altijd. Op weg naar het project…";
       setTimeout(function () {
-        c.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" });
+        scrollToEl(c);
         try { history.replaceState(null, "", "#" + c.id); } catch (e) { /* prima */ }
         var h = c.querySelector("h3");
         h.setAttribute("tabindex", "-1");

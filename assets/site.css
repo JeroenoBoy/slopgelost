@@ -78,6 +78,7 @@ body {
 
 html {
   background: var(--ground);
+  scrollbar-gutter: stable;
   scrollbar-color: var(--fg) var(--ground);
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
@@ -124,17 +125,45 @@ ol, ul { padding: 0; list-style: none; }
 }
 .skip:focus { top: 12px; }
 
-/* ---------- page change: the new ground floods from the tracklist ---------- */
+/* ---------- page change: the next single's ground floods from where you clicked ---------- */
 
-@view-transition { navigation: auto; }
-
-::view-transition-old(root) { animation: none; }
-::view-transition-new(root) {
-  animation: flood 720ms var(--ease-out) both;
+.flood {
+  /* a real circle scaled on the compositor: no per-frame repaint */
+  position: fixed; z-index: 100;
+  left: var(--x); top: var(--y);
+  width: calc(var(--r) * 2); height: calc(var(--r) * 2);
+  margin: calc(var(--r) * -1) 0 0 calc(var(--r) * -1);
+  border-radius: 50%;
+  pointer-events: none;
+  background: var(--to, var(--ground));
+  transform: scale(0);
+  will-change: transform;
+  animation: flood 560ms cubic-bezier(.7, 0, .25, 1) forwards;
 }
 @keyframes flood {
-  from { clip-path: circle(0% at 86% 84%); }
-  to   { clip-path: circle(150% at 86% 84%); }
+  to { transform: scale(1); }
+}
+
+/* arrival after a flood: the screen is already the new ground, the sleeve fades up out of it.
+   Only when arriving via a transition (html.arriving is set before first paint by arrive.js). */
+@media (prefers-reduced-motion: no-preference) {
+  html.arriving .cover > * { animation: part-in 520ms var(--ease-out) both; }
+  html.arriving .cover > .cat    { animation-delay: 40ms; }
+  html.arriving .cover > .photo  { animation-delay: 80ms; }
+  html.arriving .cover > .single { animation-delay: 120ms; }
+  html.arriving .cover > .tracks { animation-delay: 160ms; }
+}
+@keyframes part-in {
+  from { opacity: 0; transform: translate3d(0, 12px, 0); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* smooth scrolling (Lenis) */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+@media (prefers-reduced-motion: no-preference) {
+  html:not(.lenis) { scroll-behavior: smooth; }
 }
 
 /* ---------- the front of the sleeve ---------- */
@@ -688,6 +717,13 @@ fieldset.field { border: 0; padding: 0; margin: 0; }
 .reply h3 { font-family: var(--display); font-weight: 400; font-size: var(--step-2); color: var(--ink); line-height: 1; }
 .reply .slogan { font-weight: 700; font-size: var(--step-1); }
 .reply .fine { color: #5a4f45; }
+.status-row { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1.2rem; }
+.reply .pill { margin-top: 0; }
+.pill-ink { background: var(--ink); color: var(--paper); }
+.pill-ink:hover { background: #d12a62; color: var(--paper); border-color: #d12a62; }
+.status-live { display: inline-flex; align-items: center; gap: .5em; font-weight: 600; font-size: .95rem; }
+.status-live i { width: .6em; height: .6em; border-radius: 50%; background: #1f9d55; box-shadow: 0 0 0 0 rgb(31 157 85 / .5); animation: live 1.6s ease-out infinite; }
+@keyframes live { 70% { box-shadow: 0 0 0 .5em rgb(31 157 85 / 0); } 100% { box-shadow: 0 0 0 0 rgb(31 157 85 / 0); } }
 
 .addr { display: grid; gap: 1rem; }
 
@@ -760,7 +796,8 @@ body[data-page="team"] .member .role { color: var(--ink); opacity: .85; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  ::view-transition-new(root) { animation: none; }
+  .flood { display: none; }
+  .status-live i { animation: none; }
   .mini.pressing { animation: none; }
   .slot-lever.pulled .knob, .slot-lever.pulled .stick, .slot.win .slot-window, .case.hit { animation: none; }
   *, *::before, *::after { transition-duration: 1ms !important; }
