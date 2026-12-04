@@ -22,6 +22,10 @@ Relief white is for large display type only (≥3:1). Small text always uses `--
 - Display: **Bagel Fat One** (self-hosted, `assets/fonts`). Logo `clamp(3.4rem, 11vw, 9.5rem)`, section heads `--step-3`.
 - Everything set: **Jost** variable. h1 700 at `--step-3`, body 1.0625rem/1.55, tabular numerals for catalogue numbers, durations, prices.
 
+## Logo
+
+Green "verified" badge (`#16a34a` disc, paper ring and tick) before the lowercase Bagel Fat One wordmark. In the header it is inline SVG plus live text; `assets/slopgelost-logo.svg` is the standalone version with outlined glyphs (ink wordmark, transparent background).
+
 ## Components
 
 - **Cover** (first viewport): logo across the top, catalogue line under a 2px ink rule (`SG-00x · track · speelduur`), square portrait left, single title + lede + pill right, tracklist bottom right.
@@ -30,6 +34,7 @@ Relief white is for large display type only (≥3:1). Small text always uses `--
 - **Liner notes** (back of the sleeve): `.note` grid, 4/7 columns, display h2 left, body right, max 64ch.
 - **Credits list**: term, dotted leader, value.
 - **Pill**: paper fill, 2px ink border, fully rounded; on hover it turns ink.
+- **Label (footer)**: `sg` mark, colophon, and on the right "Gehost door" + the Antsloppic ant and `ANTSLOPP\C` wordmark in `currentColor`, linking to antsloppic.com.
 - **Coupon**: dashed 3px border, scissors, a slightly darker ground.
 
 ## Motion

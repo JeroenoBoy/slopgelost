@@ -196,6 +196,15 @@ html.lenis, html.lenis body { height: auto; }
   margin-left: -0.04em;
 }
 .logo:hover { text-decoration: none; }
+.logo-check {
+  display: inline-block;
+  width: .8em; height: .8em;
+  margin-right: .1em;
+  vertical-align: -0.02em;
+  overflow: visible;
+}
+.logo-check circle { fill: #16a34a; stroke: var(--paper); stroke-width: 1.7; }
+.logo-check path { fill: none; stroke: var(--paper); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
 
 .cat {
   grid-area: cat;
@@ -587,6 +596,17 @@ blockquote.quote {
   background: rgb(29 26 23 / .22);
   white-space: nowrap;
 }
+.case-shot, .case-link { grid-column: 2; max-width: 60ch; }
+.case-shot { margin-top: 1.8rem; }
+.case-shot img {
+  display: block;
+  width: 100%; height: auto;
+  border-radius: 6px;
+  box-shadow: 0 22px 48px -22px rgb(0 0 0 / .55);
+  rotate: -0.8deg;
+}
+.case-shot figcaption { margin-top: .9rem; font-size: .95rem; }
+.case-link { margin-top: 1.2rem; }
 
 /* cases: de projectmachine */
 .slot { display: flex; align-items: center; margin-top: .6rem; max-width: 36rem; }
@@ -771,6 +791,20 @@ body[data-page="team"] .member .role { color: var(--ink); opacity: .85; }
 }
 .label p { font-size: .95rem; max-width: 62ch; }
 .label .small { font-size: .92rem; font-variant-numeric: tabular-nums; text-align: right; }
+.label-end { display: grid; justify-items: end; gap: .5rem; text-align: right; }
+.hosted {
+  display: inline-flex; align-items: center; gap: .7rem;
+  color: var(--fg); text-decoration: none;
+}
+.hosted-by { font-size: .92rem; font-weight: 560; }
+.ant-mark {
+  display: inline-flex; align-items: center; gap: .4rem;
+  font-weight: 600; font-size: 1.05rem; letter-spacing: .2em;
+}
+.ant-mark svg { width: 1.6rem; height: 1.6rem; flex: none; }
+.ant-mark .slash { letter-spacing: .05em; margin-right: .05em; }
+.hosted:hover .ant-mark > span[aria-hidden] { text-decoration: underline; text-underline-offset: .25em; text-decoration-thickness: 2px; }
+.label .hosted-note { font-size: .88rem; max-width: 34ch; }
 
 /* ---------- responsive ---------- */
 
@@ -794,6 +828,9 @@ body[data-page="team"] .member .role { color: var(--ink); opacity: .85; }
   .sheet-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .label { grid-template-columns: minmax(0, 1fr); align-items: start; }
   .label .small { text-align: left; }
+  .label-end { justify-items: start; text-align: left; }
+  .case-shot, .case-link { grid-column: auto; }
+  .case-shot { margin-top: .6rem; }
 }
 @media (max-width: 560px) {
   .form-grid { grid-template-columns: minmax(0, 1fr); }
