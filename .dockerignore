@@ -1,0 +1,6 @@
+.git
+.impeccable
+.claude
+*.md
+Dockerfile
+.dockerignore
