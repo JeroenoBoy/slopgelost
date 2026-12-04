@@ -20,7 +20,7 @@ slopgelost.nl is a fake, satirical Dutch web agency that "builds websites and fi
 
 ## Positioning
 
-The joke the site owns: the agency never says how it works. It does not mention AI, models, prompts or generation anywhere. Every line talks around it (impossible turnaround, "our process", a team that never sleeps and never disagrees, fixes that create the next problem, confident vagueness, suspicious volume) so the reader infers it. The name itself is the pun: "slop gelost" (slop solved) reads as "probleem opgelost" and as "slop, released".
+The joke the site owns: the agency never says how it works. It does not mention AI, models, prompts or generation anywhere. Every line talks around it (impossible turnaround, "our process", a team that never sleeps and never disagrees, fixes that create the next problem, confident vagueness, suspicious volume) so the reader infers it. The name itself is the pun: "slopgelost" (slop solved) reads as "probleem opgelost" and as "slop, released".
 
 ## Operating Context
 
@@ -36,7 +36,7 @@ Read on a phone from a group chat or on desktop from a link in Slack/Mastodon/Li
 
 ## Brand Commitments
 
-- Name: Slop Gelost / slopgelost.nl.
+- Name: Slopgelost, always one word (logo lowercase: slopgelost) / slopgelost.nl.
 - Voice: overconfident Dutch agency-speak, smooth, slightly too eager, with tells that leak through.
 
 ## Evidence on Hand

@@ -1,4 +1,4 @@
-/* slop gelost — kleine dingen die bewegen */
+/* slopgelost — kleine dingen die bewegen */
 (function () {
   "use strict";
 
