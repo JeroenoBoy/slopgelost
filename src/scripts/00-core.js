@@ -4,10 +4,25 @@
   var reduced = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
 
   var lenis = null;
+  var rafId = 0;
+  function startScrollLoop() {
+    if (!lenis || rafId) return;
+    var raf = function (t) {
+      lenis.raf(t);
+      rafId = requestAnimationFrame(raf);
+    };
+    rafId = requestAnimationFrame(raf);
+  }
+  function stopScrollLoop() {
+    if (!rafId) return;
+    cancelAnimationFrame(rafId);
+    rafId = 0;
+  }
   if (!reduced && window.Lenis) {
     lenis = new window.Lenis({ lerp: 0.1 });
-    var raf = function (t) { lenis.raf(t); requestAnimationFrame(raf); };
-    requestAnimationFrame(raf);
+    startScrollLoop();
+    window.addEventListener("sg:leave", stopScrollLoop);
+    window.addEventListener("pageshow", startScrollLoop);
   }
 
   window.sg = {

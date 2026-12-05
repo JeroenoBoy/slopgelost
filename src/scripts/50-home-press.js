@@ -93,4 +93,11 @@
     if (document.hidden && timer) { clearInterval(timer); timer = "paused"; }
     else if (!document.hidden && timer === "paused") { timer = null; start(); }
   });
+  window.addEventListener("sg:leave", function () {
+    if (timer) { clearInterval(timer); timer = "paused"; }
+    mini.classList.remove("pressing");
+  });
+  window.addEventListener("pageshow", function () {
+    if (!document.hidden && timer === "paused") { timer = null; start(); }
+  });
 })();

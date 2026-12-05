@@ -66,13 +66,13 @@
     }
     if (document.querySelector(".flood")) return; /* already leaving */
     var w = window.innerWidth, h = window.innerHeight;
-    var radius = Math.ceil(Math.hypot(Math.max(x, w - x), Math.max(y, h - y))) + 2;
+    var radius = Math.ceil(Math.hypot(Math.max(x, w - x), Math.max(y, h - y))) + 16;
+    var scale = radius / 100;
     var flood = document.createElement("div");
     flood.className = "flood";
     flood.style.setProperty("--to", grounds[pageKey(url)]);
     flood.style.setProperty("--x", x + "px");
     flood.style.setProperty("--y", y + "px");
-    flood.style.setProperty("--r", radius + "px");
     var gone = false;
     function go() {
       if (gone) return;
@@ -80,9 +80,18 @@
       try { sessionStorage.setItem("sg-arrive", String(Date.now())); } catch (err) { /* prima */ }
       location.href = url.href;
     }
-    flood.addEventListener("animationend", go);
-    setTimeout(go, 800); /* safety net if animationend never fires */
+    window.dispatchEvent(new Event("sg:leave"));
     document.body.appendChild(flood);
+    if (flood.animate) {
+      var anim = flood.animate(
+        [{ transform: "scale(0)" }, { transform: "scale(" + scale + ")" }],
+        { duration: 560, easing: "cubic-bezier(.7, 0, .25, 1)", fill: "forwards" }
+      );
+      anim.onfinish = function () { requestAnimationFrame(go); };
+      setTimeout(go, 800); /* safety net if onfinish never fires */
+    } else {
+      go();
+    }
   });
 
   /* entrance: wait until the fonts are in and the page has settled (two quiet frames),

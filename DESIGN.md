@@ -41,6 +41,6 @@ Green "verified" badge (`#16a34a` disc, paper ring and tick) before the lowercas
 
 ## Motion
 
-- Page change: the next page's ground floods in as a circle from where you clicked (560ms, a scaled circle; a growing clip-path in Firefox). The new page holds its cover back until fonts are loaded and two frames have passed, then fades it up (520ms, staggered 40ms).
+- Page change: the next page's ground floods in as a 200px circle scaled on the compositor from where you clicked (560ms). The new page holds its cover back until fonts are loaded and two frames have passed, then fades it up (520ms, staggered 40ms).
 - Home portrait re-presses every 2.6s, with a pause control. Stops under reduced motion and when the tab is hidden.
 - All motion is off under `prefers-reduced-motion`.
